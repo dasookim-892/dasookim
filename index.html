@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 소방공무원 체력시험 점수 계산기 | 남녀 6종목 배점표·환산점수</title>
+<meta name="description" content="소방공무원 체력시험 6종목(악력·배근력·앉아윗몸앞으로굽히기·제자리멀리뛰기·윗몸일으키기·왕복오래달리기) 기록을 입력하면 남녀 공식 배점표 기준 점수, 총점 60점 만점, 합격 여부(30점 이상), 공채 체력 25% 환산점수를 바로 계산합니다.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#101b2d">
+<!-- 배포 후 주소에 맞춰 canonical 주석을 풀고 도메인·경로를 넣으세요.
+     예) https://내도메인.com/firefighter-fitness-calc/  (GitHub Pages 프로젝트 페이지면 /저장소명/) -->
+<!-- <link rel="canonical" href="https://example.com/firefighter-fitness-calc/"> -->
+<!-- og:image 는 배포 도메인에 1200x630 이미지를 올린 뒤 아래 주석을 풀고 주소를 넣으세요.
+<meta property="og:image" content="https://example.com/og-firefighter-calc.png">
+-->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="소방 체력 계산기">
+<meta property="og:title" content="2026 소방공무원 체력시험 점수 계산기 | 남녀 6종목 배점표·환산점수">
+<meta property="og:description" content="6종목 기록만 넣으면 총점·합격 여부·체력 25% 환산점수까지 3초 만에. 남녀 공식 배점표(소방공무원 임용령 시행규칙 별표 7) 적용.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="2026 소방공무원 체력시험 점수 계산기">
+<meta name="twitter:description" content="악력·배근력·유연성·제자리멀리뛰기·윗몸일으키기·왕복오래달리기 6종목 점수와 합격 여부를 바로 계산.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "2026 소방공무원 체력시험 점수 계산기",
+  "applicationCategory": "UtilityApplication",
+  "operatingSystem": "All",
+  "inLanguage": "ko-KR",
+  "browserRequirements": "자바스크립트 필요",
+  "description": "소방공무원 체력시험 6종목 기록으로 종목별 점수, 총점 60점, 합격 여부, 공채 체력 25% 환산점수를 계산합니다.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "featureList": "남녀 배점표 자동 적용, 총점·합격 판정, 25% 환산점수, 종목별 배점표"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "소방공무원 체력시험 합격 기준은 몇 점인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "6종목 총점 60점 중 30점(50%) 이상이면 합격입니다. 종목별로 낮은 점수가 있어도 총점이 30점 이상이면 합격하며, 30점 미만은 불합격입니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "체력시험 25% 환산점수는 어떻게 계산하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "공채 최종성적은 필기 50% + 체력 25% + 면접 25%로 반영됩니다. 체력 환산점수는 총점 ÷ 60 × 25이며 소수점 둘째 자리까지 계산합니다. 예를 들어 총점 48점이면 20.00점입니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "종목 점수가 0점이 되는 경우도 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "각 종목 1점 구간에 미달하면 0점입니다. 예를 들어 남자 악력은 45.3kg 미만이면 0점입니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "2026년 시험도 지금 배점표 그대로인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "2026년 소방공무원 채용시험은 현행 6종목 배점표(소방공무원 임용령 시행규칙 별표 7)를 적용합니다. 소방청은 2026년 3월 재직자 체력검정을 2028년부터 현장형 순환식 종목으로 개편하고, 채용시험은 이후 단계적으로 확대한다고 발표했습니다." }
+    }
+  ]
+}
+</script>
+<style>
+  :root{
+    --navy:#101b2d; --navy-2:#1a2a44; --ember:#ff5b1f; --ember-2:#e84a12;
+    --ember-soft:#fff0e9; --ink:#151d2a; --muted:#68717f; --line:#e4e8ef;
+    --bg:#f4f6f9; --card:#ffffff; --ok:#0f8a5b; --ok-soft:#e6f6ee;
+    --no:#d6453a; --no-soft:#fdecea; --radius:16px;
+    --shadow:0 1px 2px rgba(16,27,45,.04), 0 8px 24px rgba(16,27,45,.06);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Pretendard","Noto Sans KR",sans-serif;
+    line-height:1.62; font-size:16px; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{width:100%; max-width:980px; margin:0 auto; padding:0 16px}
+  b,strong{font-weight:700}
+  .num{font-variant-numeric:tabular-nums; font-feature-settings:"tnum"}
+
+  /* ---------- header ---------- */
+  .site-head{
+    background:
+      radial-gradient(900px 220px at 82% -40%, rgba(255,91,31,.45), transparent 62%),
+      linear-gradient(180deg, #16233a 0%, var(--navy) 100%);
+    color:#fff; padding:14px 0 16px;
+  }
+  .head-inner{display:flex; align-items:center; gap:12px; flex-wrap:wrap}
+  .brand{display:flex; align-items:center; gap:10px; min-width:0}
+  .brand-mark{
+    width:38px; height:38px; flex:0 0 38px; border-radius:12px;
+    background:linear-gradient(160deg,#ff7a45,#e8430f);
+    display:flex; align-items:center; justify-content:center; font-size:19px;
+    box-shadow:0 6px 16px rgba(255,91,31,.35);
+  }
+  .brand-text{display:flex; flex-direction:column; line-height:1.25; min-width:0}
+  .brand-text strong{font-size:16px; letter-spacing:-.2px}
+  .brand-text span{font-size:11.5px; color:#a9b6cc; letter-spacing:.1px}
+  .head-note{margin-left:auto; font-size:11.5px; color:#8fa0ba; text-align:right}
+  @media (max-width:560px){ .head-note{display:none} }
+
+  /* ---------- sticky dashboard ---------- */
+  .dash{
+    position:sticky; top:0; z-index:40;
+    background:rgba(255,255,255,.97);
+    -webkit-backdrop-filter:saturate(180%) blur(10px);
+    backdrop-filter:saturate(180%) blur(10px);
+    border-bottom:1px solid var(--line);
+    box-shadow:0 6px 18px rgba(16,27,45,.06);
+  }
+  .dash-inner{
+    display:flex; flex-wrap:wrap; align-items:center;
+    gap:8px 16px; padding:10px 16px 9px;
+  }
+  .dash-nums{display:flex; align-items:center; gap:16px; min-width:0; flex-wrap:wrap}
+  .dnum{display:flex; align-items:baseline; gap:4px; white-space:nowrap}
+  .dnum .lab{font-size:11.5px; color:var(--muted); font-weight:600; margin-right:2px}
+  .dnum b{font-size:26px; line-height:1.05; letter-spacing:-.8px}
+  .dnum.total b{color:var(--navy)}
+  .dnum.conv b{color:var(--ember-2); font-size:20px; letter-spacing:-.4px}
+  .dnum em{font-style:normal; font-size:11.5px; color:var(--muted); font-weight:600}
+  .badge{
+    display:inline-flex; align-items:center; gap:5px;
+    padding:4px 10px; border-radius:999px;
+    font-size:12px; font-weight:700; letter-spacing:-.1px; white-space:nowrap;
+    background:#eef1f5; color:#5b6573;
+  }
+  .badge::before{content:""; width:6px; height:6px; border-radius:50%; background:currentColor; opacity:.85}
+  .badge.ok{background:var(--ok-soft); color:var(--ok)}
+  .badge.no{background:var(--no-soft); color:var(--no)}
+  .gap-note{font-size:11.5px; color:var(--muted); white-space:nowrap}  .seg{margin-left:auto; display:inline-flex; background:#eef1f5; border-radius:999px; padding:3px; gap:2px}
+  .seg button{
+    appearance:none; border:0; background:transparent; cursor:pointer;
+    font:inherit; font-size:13px; font-weight:700; color:#5f6a79;
+    padding:7px 16px; min-height:36px; border-radius:999px; transition:.16s ease; white-space:nowrap;
+  }
+  .seg button[aria-pressed="true"]{background:var(--navy); color:#fff; box-shadow:0 2px 8px rgba(16,27,45,.22)}
+  .seg button:focus-visible{outline:2px solid var(--ember); outline-offset:2px}
+  .dash-bars{
+    flex:1 1 100%; display:grid; grid-template-columns:repeat(6,1fr); gap:6px;
+  }
+  .bar{display:flex; flex-direction:column; align-items:center; gap:3px; min-width:0}
+  .bar .track{
+    width:100%; height:22px; border-radius:6px; background:#e8ecf3; overflow:hidden;
+    display:flex; align-items:flex-end; position:relative;
+  }
+  .bar .track i{
+    display:block; width:100%; height:0%; border-radius:5px 5px 0 0;
+    background:linear-gradient(180deg,#ff8a5c,var(--ember));
+    transition:height .22s ease;
+  }
+  .bar.full .track i{background:linear-gradient(180deg,#37c48c,#0f8a5b)}
+  .bar .bl{font-size:10.5px; color:var(--muted); line-height:1.2; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%}
+  .bar.full .bl{color:var(--ok); font-weight:700}
+  @media (min-width:720px){
+    .dash-inner{flex-wrap:nowrap; gap:20px}
+    .dash-bars{flex:1 1 300px; min-width:200px; order:2}
+    .seg{order:3; margin-left:0}
+    .dash-nums{flex:0 0 auto}
+  }
+
+  /* ---------- ad slot ---------- */
+  .ad-slot{margin:18px 0}
+  .ad-placeholder{
+    border:1px dashed #cdd5e1; border-radius:14px; background:
+      repeating-linear-gradient(135deg,#fafbfd,#fafbfd 10px,#f3f6fa 10px,#f3f6fa 20px);
+    color:#8b95a5; text-align:center; padding:18px 12px; font-size:12px; letter-spacing:.2px;
+  }
+  .ad-placeholder b{display:block; color:#6d7787; font-size:12.5px; margin-bottom:2px}
+
+  /* ---------- hero / intro ---------- */
+  .hero{padding:22px 0 4px}
+  .hero h1{
+    font-size:clamp(21px,4.6vw,30px); line-height:1.34; letter-spacing:-.7px;
+    margin:0 0 10px; color:var(--navy); font-weight:800;
+  }
+  .hero h1 span{color:var(--ember-2)}
+  .hero p{margin:0; color:#47505f; font-size:14.5px; max-width:62ch}
+  .chips{display:flex; flex-wrap:wrap; gap:7px; margin:14px 0 0; padding:0; list-style:none}
+  .chips li{
+    font-size:12px; font-weight:600; color:#3c4757; background:#fff;
+    border:1px solid var(--line); border-radius:999px; padding:5px 11px;
+  }
+  .chips li b{color:var(--ember-2)}
+
+  /* ---------- sections ---------- */
+  section{margin:26px 0; scroll-margin-top:150px}
+  h2{
+    font-size:clamp(17px,3.2vw,20px); letter-spacing:-.5px; margin:0 0 4px;
+    color:var(--navy); display:flex; align-items:center; gap:8px;
+  }
+  h2 .tick{font-size:11px; font-weight:700; color:var(--ember-2); background:var(--ember-soft); border-radius:6px; padding:2px 7px; letter-spacing:0}
+  .sub{margin:0 0 14px; font-size:13px; color:var(--muted)}
+
+  /* ---------- toolbar ---------- */
+  .toolbar{
+    display:flex; flex-wrap:wrap; gap:8px; align-items:center;
+    background:#fff; border:1px solid var(--line); border-radius:14px;
+    padding:10px 12px; box-shadow:var(--shadow); margin-bottom:14px;
+  }
+  .toolbar .tlab{font-size:12px; font-weight:700; color:#5f6a79; margin-right:2px}
+  .btn{
+    appearance:none; font:inherit; font-size:12.5px; font-weight:700; letter-spacing:-.1px;
+    border-radius:9px; padding:8px 13px; min-height:36px; cursor:pointer; transition:.15s ease;
+    border:1px solid var(--line); background:#f7f9fc; color:#2c3646;
+    display:inline-flex; align-items:center; justify-content:center;
+  }
+  .btn:hover{background:#eef2f8; border-color:#d3dae6}
+  .btn:active{transform:translateY(1px)}
+  .btn:focus-visible{outline:2px solid var(--ember); outline-offset:2px}
+  .btn.primary{background:var(--navy); border-color:var(--navy); color:#fff}
+  .btn.primary:hover{background:#1b2b45}
+  .btn.ghost{background:transparent; color:#79828f}
+  .btn.ghost:hover{color:var(--no); border-color:#f0c9c5; background:#fdf4f3}
+  .toolbar .save-note{margin-left:auto; font-size:11.5px; color:#8b95a5}
+
+  /* ---------- cards ---------- */
+  .cards{display:grid; grid-template-columns:1fr; gap:11px}
+  @media (min-width:640px){ .cards{grid-template-columns:1fr 1fr} }
+  @media (min-width:940px){ .cards{grid-template-columns:repeat(3,1fr)} }
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    padding:14px 14px 12px; box-shadow:var(--shadow); position:relative;
+    transition:border-color .18s ease, box-shadow .18s ease;
+  }
+  .card:focus-within{border-color:#ffbd9f; box-shadow:0 0 0 3px rgba(255,91,31,.12), var(--shadow)}
+  .card-top{display:flex; align-items:flex-start; gap:8px; margin-bottom:10px}
+  .card-name{font-size:14px; font-weight:700; letter-spacing:-.3px; line-height:1.35; color:#1d2735; flex:1}
+  .card-name small{display:block; font-size:11px; font-weight:500; color:#98a1af; letter-spacing:0; margin-top:1px}
+  .score-badge{
+    flex:0 0 auto; min-width:46px; text-align:center; font-size:12px; font-weight:800;
+    border-radius:8px; padding:4px 7px; background:#f0f3f8; color:#7c8797; letter-spacing:-.2px;
+  }
+  .score-badge.mid{background:var(--ember-soft); color:var(--ember-2)}
+  .score-badge.high{background:var(--ok-soft); color:var(--ok)}
+  .field{display:flex; align-items:stretch; gap:6px}
+  .field .step{
+    width:38px; flex:0 0 38px; border-radius:10px; border:1px solid var(--line);
+    background:#f7f9fc; color:#33405a; font-size:19px; font-weight:700; line-height:1;
+    cursor:pointer; user-select:none; transition:.13s ease;
+  }
+  .field .step:hover{background:#eef2f8; border-color:#d3dae6}
+  .field .step:active{background:#e6ebf3; transform:translateY(1px)}
+  .field .step:focus-visible{outline:2px solid var(--ember); outline-offset:2px}
+  .input-wrap{position:relative; flex:1; min-width:0}
+  .input-wrap input{
+    width:100%; font:inherit; font-size:21px; font-weight:700; letter-spacing:-.5px;
+    color:var(--navy); text-align:center; padding:9px 34px 9px 10px;
+    border:1px solid #d9e0ea; border-radius:10px; background:#fcfdff;
+    font-variant-numeric:tabular-nums; appearance:none; -moz-appearance:textfield;
+  }
+  .input-wrap input::-webkit-outer-spin-button,
+  .input-wrap input::-webkit-inner-spin-button{-webkit-appearance:none; margin:0}
+  .input-wrap input:focus{outline:none; border-color:var(--ember); background:#fff; box-shadow:0 0 0 3px rgba(255,91,31,.14)}
+  .input-wrap input::placeholder{color:#b8c1cd; font-weight:600; font-size:18px}
+  .input-wrap .unit{
+    position:absolute; right:9px; top:50%; transform:translateY(-50%);
+    font-size:11.5px; font-weight:700; color:#93a0b1; pointer-events:none;
+  }
+  .next{
+    margin:9px 0 0; font-size:11.5px; color:#6c7787; line-height:1.45;
+    min-height:2.9em; display:flex; align-items:flex-start;
+  }
+  .next .hl{color:var(--ember-2); font-weight:700}
+  .next .done{color:var(--ok); font-weight:700}
+  .card.is-empty .score-badge{color:#aab3c0}
+  .hint-inline{margin:12px 2px 0; font-size:12px; color:#8b95a5}
+
+  /* ---------- standards ---------- */
+  .acc{background:#fff; border:1px solid var(--line); border-radius:14px; overflow:hidden; box-shadow:var(--shadow); margin-bottom:10px}
+  .acc summary{
+    list-style:none; cursor:pointer; padding:14px 16px; font-weight:700; font-size:14px;
+    display:flex; align-items:center; gap:8px; color:var(--navy);
+  }
+  .acc summary::-webkit-details-marker{display:none}
+  .acc summary .who{font-size:11px; font-weight:700; padding:2px 8px; border-radius:6px; background:#eef2f8; color:#4d5a6d}
+  .acc summary .arrow{margin-left:auto; font-size:12px; color:#98a1af; transition:transform .18s ease}
+  .acc[open] summary .arrow{transform:rotate(180deg)}
+  .acc summary:focus-visible{outline:2px solid var(--ember); outline-offset:-2px}
+  .table-scroll{overflow-x:auto; padding:0 8px 10px; -webkit-overflow-scrolling:touch}
+  table{border-collapse:collapse; width:100%; min-width:600px; font-size:12px; font-variant-numeric:tabular-nums}
+  th,td{border:1px solid #e9edf4; padding:7px 6px; text-align:center; white-space:nowrap}
+  thead th{background:#f5f8fc; color:#4b5668; font-weight:700; font-size:11.5px}
+  tbody th{background:#fbfcfe; text-align:left; font-weight:700; color:#26313f; white-space:normal; min-width:104px}
+  tbody tr:nth-child(2n) td{background:#fcfdff}
+  td.p10{background:#fff3ec !important; color:#c93f0e; font-weight:700}
+  .table-hint{display:none; margin:0 0 8px; padding:0 16px; font-size:11.5px; color:#98a1af}
+  @media (max-width:640px){ .table-hint{display:block} }
+  .tbl-note{font-size:11.5px; color:#8b95a5; padding:0 10px 12px; line-height:1.6}
+  .tbl-note b{color:#5f6a79}
+
+  /* ---------- gear ---------- */
+  .gear-grid{display:grid; grid-template-columns:1fr; gap:11px}
+  @media (min-width:560px){ .gear-grid{grid-template-columns:1fr 1fr} }
+  @media (min-width:940px){ .gear-grid{grid-template-columns:repeat(4,1fr)} }
+  .gear{
+    display:flex; flex-direction:column; gap:8px; text-decoration:none; color:inherit;
+    background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px;
+    box-shadow:var(--shadow); transition:.16s ease; position:relative;
+  }
+  .gear:hover{border-color:#ffc7ae; transform:translateY(-1px); box-shadow:0 10px 26px rgba(16,27,45,.09)}
+  .gear .ico{
+    width:38px; height:38px; border-radius:11px; background:var(--ember-soft);
+    display:flex; align-items:center; justify-content:center; font-size:19px;
+  }
+  .gear h3{margin:0; font-size:13.5px; letter-spacing:-.3px; color:#1d2735}
+  .gear p{margin:0; font-size:11.5px; color:#7c8797; line-height:1.55}
+  .gear .tag{
+    margin-top:auto; font-size:10.5px; font-weight:700; color:#9aa4b2;
+    border-top:1px dashed #e8ecf2; padding-top:7px; display:flex; justify-content:space-between; gap:6px;
+  }
+  .gear .tag em{font-style:normal; color:#b3bcc8; font-weight:600}
+  .gear-note{font-size:11.5px; color:#98a1af; margin:10px 2px 0; line-height:1.6}
+
+  /* ---------- faq ---------- */
+  .faq{background:#fff; border:1px solid var(--line); border-radius:14px; overflow:hidden; box-shadow:var(--shadow)}
+  .faq details{border-bottom:1px solid #eef1f6}
+  .faq details:last-child{border-bottom:0}
+  .faq summary{
+    cursor:pointer; list-style:none; padding:14px 16px; font-size:13.5px; font-weight:700;
+    color:#222c3a; display:flex; gap:9px; align-items:flex-start; letter-spacing:-.2px;
+  }
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::before{content:"Q"; flex:0 0 auto; font-size:11px; font-weight:800; color:var(--ember-2); background:var(--ember-soft); border-radius:5px; padding:1px 6px; margin-top:2px}
+  .faq summary:focus-visible{outline:2px solid var(--ember); outline-offset:-2px}
+  .faq .a{padding:0 16px 14px 39px; font-size:13px; color:#4d5766; margin:0; line-height:1.72}
+  .faq .a b{color:#1f2937}
+  .notice{
+    display:flex; gap:9px; background:#fff8f2; border:1px solid #ffe0cd; border-radius:12px;
+    padding:12px 14px; font-size:12.5px; color:#7a4a2c; line-height:1.65; margin-top:12px;
+  }
+  .notice .ni{flex:0 0 auto; font-size:14px; line-height:1.4}
+  .notice b{color:#a33c0d}
+
+  /* ---------- footer ---------- */
+  footer{
+    margin-top:30px; padding:22px 0 34px; border-top:1px solid var(--line);
+    font-size:11.5px; color:#8b95a5; line-height:1.75;
+  }
+  footer .f-title{font-size:12.5px; font-weight:700; color:#5f6a79; margin-bottom:6px}
+  footer p{margin:0 0 5px}
+  footer a{color:#6b7482}
+
+  @media (prefers-reduced-motion:reduce){*{transition:none !important; animation:none !important}}
+  @media (max-width:420px){
+    .gap-note{display:none}
+    .dash-inner{gap:7px 10px}
+    .dnum b{font-size:23px}
+    .dnum.conv b{font-size:18px}
+    .dash-nums{width:100%; justify-content:space-between; gap:8px}
+    .seg{margin-left:0; width:100%; display:flex}
+    .seg button{flex:1; padding:6px 0}
+    .bar .track{height:18px}
+    .bar .bl{font-size:10px}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">🔥</div>
+      <div class="brand-text">
+        <strong>소방 체력 계산기</strong>
+        <span>2026 소방공무원 체력시험 · 남녀 6종목</span>
+      </div>
+    </div>
+    <div class="head-note">소방공무원 임용령 시행규칙 [별표 7] 기준</div>
+  </div>
+</header>
+
+<!-- 요약 대시보드 (스크롤해도 상단 고정) -->
+<div class="dash" id="dash">
+  <div class="wrap dash-inner">
+    <div class="dash-nums">
+      <div class="dnum total"><span class="lab">총점</span><b class="num" id="totalScore">0</b><em class="num">/ 60</em></div>
+      <div class="dnum conv"><span class="lab">환산</span><b class="num" id="convScore">0.00</b><em class="num">/ 25</em></div>
+      <span class="badge" id="passBadge">계산 전</span>
+      <span class="gap-note" id="gapNote">6종목을 입력해 주세요</span>
+    </div>
+    <div class="seg" role="group" aria-label="성별 선택">
+      <button type="button" data-gender="male" aria-pressed="true">남자</button>
+      <button type="button" data-gender="female" aria-pressed="false">여자</button>
+    </div>
+    <div class="dash-bars" id="dashBars"></div>
+  </div>
+</div>
+
+<main class="wrap">
+  <noscript>
+    <p style="margin:14px 0 0;padding:12px 14px;border:1px solid #ffe0cd;background:#fff8f2;border-radius:12px;font-size:12.5px;color:#7a4a2c">
+      점수 계산은 자바스크립트로 동작합니다. 브라우저에서 자바스크립트를 허용하면 입력 즉시 점수가 계산되며, 아래 배점표는 그대로 확인하실 수 있습니다.
+    </p>
+  </noscript>
+
+  <!-- ============================================================
+       [광고] 상단 배너 자리
+       · Google AdSense: 아래 주석 안의 <ins> 태그를 넣고, 페이지 하단
+         </body> 바로 위에 AdSense 스크립트를 1회 넣습니다.
+       · 카카오 애드핏: <ins class="kakao_ad_area" data-ad-unit="DAN-xxxx" ...></ins>
+         + 애드핏 스크립트를 </body> 앞에 넣습니다.
+       · 실제 광고 코드를 넣은 뒤 .ad-placeholder div는 지우세요.
+       ============================================================ -->
+  <div class="ad-slot">
+    <!--
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+         data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    -->
+    <div class="ad-placeholder"><b>광고 영역 (상단)</b>Google AdSense · 카카오 애드핏 코드 삽입 위치</div>
+  </div>
+
+  <section class="hero">
+    <h1>2026 소방공무원 체력시험 <span>점수 계산기</span></h1>
+    <p>6종목 기록을 넣으면 종목별 점수와 총점, 합격 여부, 공채 최종성적에 반영되는 <b>체력 25% 환산점수</b>까지 바로 나옵니다. 남녀 배점표가 다르니 성별을 먼저 골라 주세요.</p>
+    <ul class="chips">
+      <li>총점 <b>60점</b> 만점</li>
+      <li><b>30점</b> 이상 합격</li>
+      <li>공채 체력 <b>25%</b> 반영</li>
+      <li>입력값 자동 저장</li>
+    </ul>
+  </section>
+
+  <!-- ============================ 계산기 ============================ -->
+  <section id="calc" aria-labelledby="calc-title">
+    <h2 id="calc-title">종목별 점수 계산 <span class="tick" id="genderTick">남자 기준</span></h2>
+    <p class="sub">측정 단위 그대로 입력하세요. 숫자를 직접 넣거나 −/+ 버튼으로 조절할 수 있습니다.</p>
+
+    <div class="toolbar">
+      <span class="tlab">빠른 설정</span>
+      <button type="button" class="btn" data-preset="pass">합격선 30점</button>
+      <button type="button" class="btn" data-preset="high">50점 목표</button>
+      <button type="button" class="btn primary" data-preset="max">만점 60점</button>
+      <button type="button" class="btn ghost" data-preset="reset">초기화</button>
+      <span class="save-note" id="saveNote">입력값은 이 브라우저에만 저장됩니다</span>
+    </div>
+
+    <div class="cards" id="cards"></div>
+    <p class="hint-inline">미입력 종목은 0점으로 계산됩니다. 기록을 입력하면 합격선까지 남은 점수도 함께 표시됩니다.</p>
+  </section>
+
+  <!-- ============================ 배점표 ============================ -->
+  <section id="standards" aria-labelledby="std-title">
+    <h2 id="std-title">공식 배점표 <span class="tick">남녀 전체</span></h2>
+    <p class="sub">「소방공무원 임용령 시행규칙」 [별표 7] 소방공무원 체력시험 종목 및 평가점수(개정 2024. 8. 14.). 각 종목 1~10점, 1점 구간에 못 미치면 0점입니다.</p>
+
+    <details class="acc" open>
+      <summary><span class="who">남자</span> 6종목 배점표 <span class="arrow">▾</span></summary>
+      <p class="table-hint">표는 좌우로 밀면 8~10점 구간까지 보입니다.</p>
+      <div class="table-scroll" id="tableMale">
+<table>
+<caption style="position:absolute;left:-9999px">남자 6종목 배점표 (소방공무원 임용령 시행규칙 별표 7)</caption>
+<thead><tr><th scope="col">종목</th>
+<th scope="col">1점</th>
+<th scope="col">2점</th>
+<th scope="col">3점</th>
+<th scope="col">4점</th>
+<th scope="col">5점</th>
+<th scope="col">6점</th>
+<th scope="col">7점</th>
+<th scope="col">8점</th>
+<th scope="col">9점</th>
+<th scope="col">10점</th>
+</tr></thead><tbody>
+<tr><th scope="row">악력 <span style="color:#98a1af;font-weight:500">(kg)</span></th>
+<td>45.3~48.0</td>
+<td>48.1~50.0</td>
+<td>50.1~51.5</td>
+<td>51.6~52.8</td>
+<td>52.9~54.1</td>
+<td>54.2~55.4</td>
+<td>55.5~56.7</td>
+<td>56.8~58.0</td>
+<td>58.1~59.9</td>
+<td class="p10">60.0 이상</td>
+</tr>
+<tr><th scope="row">배근력 <span style="color:#98a1af;font-weight:500">(kg)</span></th>
+<td>147~153</td>
+<td>154~158</td>
+<td>159~165</td>
+<td>166~169</td>
+<td>170~173</td>
+<td>174~178</td>
+<td>179~185</td>
+<td>186~194</td>
+<td>195~205</td>
+<td class="p10">206 이상</td>
+</tr>
+<tr><th scope="row">앉아윗몸앞으로굽히기 <span style="color:#98a1af;font-weight:500">(cm)</span></th>
+<td>16.1~17.3</td>
+<td>17.4~18.3</td>
+<td>18.4~19.8</td>
+<td>19.9~20.6</td>
+<td>20.7~21.6</td>
+<td>21.7~22.4</td>
+<td>22.5~23.2</td>
+<td>23.3~24.2</td>
+<td>24.3~25.7</td>
+<td class="p10">25.8 이상</td>
+</tr>
+<tr><th scope="row">제자리멀리뛰기 <span style="color:#98a1af;font-weight:500">(cm)</span></th>
+<td>223~231</td>
+<td>232~236</td>
+<td>237~239</td>
+<td>240~242</td>
+<td>243~245</td>
+<td>246~249</td>
+<td>250~254</td>
+<td>255~257</td>
+<td>258~262</td>
+<td class="p10">263 이상</td>
+</tr>
+<tr><th scope="row">윗몸일으키기 <span style="color:#98a1af;font-weight:500">(회/분)</span></th>
+<td>43</td>
+<td>44</td>
+<td>45</td>
+<td>46</td>
+<td>47</td>
+<td>48</td>
+<td>49</td>
+<td>50</td>
+<td>51</td>
+<td class="p10">52 이상</td>
+</tr>
+<tr><th scope="row">왕복오래달리기 <span style="color:#98a1af;font-weight:500">(회)</span></th>
+<td>57~59</td>
+<td>60~61</td>
+<td>62~63</td>
+<td>64~67</td>
+<td>68~71</td>
+<td>72~74</td>
+<td>75</td>
+<td>76</td>
+<td>77</td>
+<td class="p10">78 이상</td>
+</tr>
+</tbody></table>
+      </div>
+      <p class="tbl-note"><b>합격 기준</b> 6종목 총점 60점 중 30점 이상. &nbsp;<b>만점</b>은 10점 구간(표의 마지막 칸)입니다. 배근력은 공식 표가 1kg 단위 구간이라, 0.1kg 기록(예: 153.5kg)은 아래 구간 점수(1점)로 계산됩니다.</p>
+    </details>
+
+    <details class="acc">
+      <summary><span class="who">여자</span> 6종목 배점표 <span class="arrow">▾</span></summary>
+      <p class="table-hint">표는 좌우로 밀면 8~10점 구간까지 보입니다.</p>
+      <div class="table-scroll" id="tableFemale">
+<table>
+<caption style="position:absolute;left:-9999px">여자 6종목 배점표 (소방공무원 임용령 시행규칙 별표 7)</caption>
+<thead><tr><th scope="col">종목</th>
+<th scope="col">1점</th>
+<th scope="col">2점</th>
+<th scope="col">3점</th>
+<th scope="col">4점</th>
+<th scope="col">5점</th>
+<th scope="col">6점</th>
+<th scope="col">7점</th>
+<th scope="col">8점</th>
+<th scope="col">9점</th>
+<th scope="col">10점</th>
+</tr></thead><tbody>
+<tr><th scope="row">악력 <span style="color:#98a1af;font-weight:500">(kg)</span></th>
+<td>27.6~28.9</td>
+<td>29.0~30.2</td>
+<td>30.3~31.1</td>
+<td>31.2~31.9</td>
+<td>32.0~32.9</td>
+<td>33.0~33.7</td>
+<td>33.8~34.6</td>
+<td>34.7~35.7</td>
+<td>35.8~36.9</td>
+<td class="p10">37.0 이상</td>
+</tr>
+<tr><th scope="row">배근력 <span style="color:#98a1af;font-weight:500">(kg)</span></th>
+<td>85~91</td>
+<td>92~95</td>
+<td>96~98</td>
+<td>99~101</td>
+<td>102~104</td>
+<td>105~107</td>
+<td>108~110</td>
+<td>111~114</td>
+<td>115~120</td>
+<td class="p10">121 이상</td>
+</tr>
+<tr><th scope="row">앉아윗몸앞으로굽히기 <span style="color:#98a1af;font-weight:500">(cm)</span></th>
+<td>19.5~20.6</td>
+<td>20.7~21.6</td>
+<td>21.7~22.6</td>
+<td>22.7~23.4</td>
+<td>23.5~24.8</td>
+<td>24.9~25.4</td>
+<td>25.5~26.1</td>
+<td>26.2~26.7</td>
+<td>26.8~27.9</td>
+<td class="p10">28.0 이상</td>
+</tr>
+<tr><th scope="row">제자리멀리뛰기 <span style="color:#98a1af;font-weight:500">(cm)</span></th>
+<td>160~164</td>
+<td>165~168</td>
+<td>169~172</td>
+<td>173~176</td>
+<td>177~180</td>
+<td>181~184</td>
+<td>185~188</td>
+<td>189~193</td>
+<td>194~198</td>
+<td class="p10">199 이상</td>
+</tr>
+<tr><th scope="row">윗몸일으키기 <span style="color:#98a1af;font-weight:500">(회/분)</span></th>
+<td>33</td>
+<td>34</td>
+<td>35</td>
+<td>36</td>
+<td>37</td>
+<td>38</td>
+<td>39</td>
+<td>40</td>
+<td>41</td>
+<td class="p10">42 이상</td>
+</tr>
+<tr><th scope="row">왕복오래달리기 <span style="color:#98a1af;font-weight:500">(회)</span></th>
+<td>28</td>
+<td>29~30</td>
+<td>31</td>
+<td>32~33</td>
+<td>34~36</td>
+<td>37~39</td>
+<td>40</td>
+<td>41</td>
+<td>42</td>
+<td class="p10">43 이상</td>
+</tr>
+</tbody></table>
+      </div>
+      <p class="tbl-note"><b>합격 기준</b> 6종목 총점 60점 중 30점 이상. &nbsp;<b>만점</b>은 10점 구간(표의 마지막 칸)입니다. 배근력은 공식 표가 1kg 단위 구간이라, 0.1kg 기록(예: 91.5kg)은 아래 구간 점수(1점)로 계산됩니다.</p>
+    </details>
+
+    <div class="notice">
+      <span class="ni" aria-hidden="true">📌</span>
+      <div><b>2028년 개편 예고</b> — 소방청은 2026년 3월, 재직자 체력검정을 2028년부터 ‘당기기·오르기·끌기·옮기기’ 현장형 순환식 종목으로 바꾸고 채용시험에는 이후 단계적으로 적용한다고 발표했습니다. <b>2026년 채용시험은 지금의 6종목 배점표</b>를 그대로 적용합니다.</div>
+    </div>
+  </section>
+
+  <!-- ============================ 준비물 ============================ -->
+  <section id="gear" aria-labelledby="gear-title">
+    <h2 id="gear-title">체력시험 실전 준비물 <span class="tick">제휴</span></h2>
+    <p class="sub">측정 당일 기록에 영향을 주는 것들만 골랐습니다. 시험장 반입 규정은 시행기관 공고를 먼저 확인하세요.</p>
+    <div class="gear-grid">
+      <!--
+        [제휴 링크 삽입 위치]
+        각 카드의 href="#" 를 실제 링크로 바꾸고 rel="sponsored nofollow noopener" 를 붙이세요.
+        · 쿠팡 파트너스: https://link.coupang.com/a/XXXXXX
+        · 네이버 쇼핑 커넥트: https://naver.me/XXXXXX
+        data-affiliate 값은 링크 관리용 키입니다. (digital-grip / chalk / shoes / wrist)
+      -->
+      <a class="gear" href="#" data-affiliate="digital-grip" aria-label="디지털 악력기 제휴 링크 (준비 중)">
+        <span class="ico" aria-hidden="true">💪</span>
+        <h3>디지털 악력기</h3>
+        <p>악력은 좌우 2회씩 측정해 높은 기록을 씁니다. 자기 그립 감각을 숫자로 확인해 두면 당일 컨디션 조절이 쉽습니다.</p>
+        <span class="tag">악력 대비 <em>제휴 링크 준비 중</em></span>
+      </a>
+      <a class="gear" href="#" data-affiliate="chalk" aria-label="탄산마그네슘 초크 제휴 링크 (준비 중)">
+        <span class="ico" aria-hidden="true">🧊</span>
+        <h3>탄산마그네슘 초크</h3>
+        <p>배근력·악력은 손에서 미끄러지면 힘이 그대로 빠집니다. 손바닥 건조와 그립 유지에 쓰는 기본 장비입니다.</p>
+        <span class="tag">배근력·악력 <em>제휴 링크 준비 중</em></span>
+      </a>
+      <a class="gear" href="#" data-affiliate="shoes" aria-label="논슬립 실내 러닝화 제휴 링크 (준비 중)">
+        <span class="ico" aria-hidden="true">👟</span>
+        <h3>논슬립 실내 러닝화</h3>
+        <p>왕복오래달리기는 20m 코스에서 방향 전환이 반복됩니다. 미끄러지지 않는 밑창이 회전 손실을 줄여 줍니다.</p>
+        <span class="tag">왕복오래달리기 <em>제휴 링크 준비 중</em></span>
+      </a>
+      <a class="gear" href="#" data-affiliate="wrist" aria-label="손목 보호대 제휴 링크 (준비 중)">
+        <span class="ico" aria-hidden="true">🩹</span>
+        <h3>손목 보호대</h3>
+        <p>배근력과 악력을 연달아 측정할 때 손목에 부담이 몰립니다. 연습 단계에서 감각을 잡아 두면 좋습니다.</p>
+        <span class="tag">배근력·악력 <em>제휴 링크 준비 중</em></span>
+      </a>
+    </div>
+    <p class="gear-note">이 section의 링크는 제휴(쿠팡 파트너스·네이버 쇼핑 커넥트) 링크로, 구매 시 일정 수수료가 발생할 수 있습니다. 가격과 선택에는 영향이 없습니다.</p>
+  </section>
+
+  <!-- ============================ FAQ ============================ -->
+  <section id="faq" aria-labelledby="faq-title">
+    <h2 id="faq-title">자주 묻는 질문</h2>
+    <div class="faq">
+      <details open>
+        <summary>체력시험 합격 기준은 몇 점인가요?</summary>
+        <p class="a">6종목 총점 <b>60점 중 30점(50%) 이상</b>이면 합격입니다. 종목 하나가 0점이어도 총점이 30점을 넘으면 합격이고, 30점 미만은 불합격입니다. 2026년 시행계획 공고에도 “6종목 총점(60점)의 50%(30점) 이상을 득점한 자”로 명시돼 있습니다.</p>
+      </details>
+      <details>
+        <summary>체력 25% 환산점수는 어떻게 계산하나요?</summary>
+        <p class="a">공채 최종성적은 <b>필기 50% + 체력 25% + 면접 25%</b>로 반영됩니다. 체력 환산점수는 <b>총점 ÷ 60 × 25</b>이고 소수점 둘째 자리까지 계산합니다. 총점 48점이면 20.00점, 30점이면 12.50점입니다. 체력 1점은 최종성적 0.4167점과 같으니, 총점 1점 차이가 생각보다 큽니다.</p>
+      </details>
+      <details>
+        <summary>배점표의 경계값은 어떻게 처리하나요?</summary>
+        <p class="a">표에 적힌 구간의 <b>아래쪽 값부터</b> 해당 점수입니다. 예를 들어 남자 악력은 58.0kg까지 8점, <b>58.1kg부터 9점</b>입니다. 악력·배근력은 0.1kg, 앉아윗몸앞으로굽히기는 0.1cm 단위로 기록하고, 제자리멀리뛰기·윗몸일으키기·왕복오래달리기는 1단위(회·cm)로 기록합니다.</p>
+      </details>
+      <details>
+        <summary>제 기록이 0점이면 어떻게 되나요?</summary>
+        <p class="a">각 종목 1점 구간에 미달하면 0점입니다. 남자 악력 45.3kg 미만, 여자 악력 27.6kg 미만이 그 예입니다. 0점인 종목이 있어도 나머지 종목으로 30점을 넘으면 합격이니, 잘 나오는 종목에서 점수를 더 챙기는 편이 효율적입니다.</p>
+      </details>
+      <details>
+        <summary>2026년 시험도 이 배점표 그대로인가요?</summary>
+        <p class="a">네. 2026년 소방공무원 채용시험(체력시험 3. 30.~4. 5.)은 현행 6종목·현행 배점표로 시행됩니다. 다만 소방청이 2028년 재직자 체력검정부터 현장형 순환식 종목을 도입하고 채용시험은 이후 단계적으로 확대한다고 예고했으니, 2027년 이후 응시생은 시행계획 공고를 확인하세요.</p>
+      </details>
+      <details>
+        <summary>입력한 기록이 저장되나요?</summary>
+        <p class="a">성별과 기록은 <b>이 브라우저(localStorage)에만</b> 저장됩니다. 서버로 보내지 않고, 다른 사람과 공유되지 않습니다. 공용 PC라면 ‘초기화’를 눌러 지우세요.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       [광고] 하단 배너 자리 — 상단과 같은 방식으로 코드를 넣으세요.
+       ============================================================ -->
+  <div class="ad-slot">
+    <!--
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+         data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    -->
+    <div class="ad-placeholder"><b>광고 영역 (하단)</b>Google AdSense · 카카오 애드핏 코드 삽입 위치</div>
+  </div>
+
+</main>
+
+<footer class="wrap">
+  <div class="f-title">기준 및 안내</div>
+  <p>배점 기준: 「소방공무원 임용령 시행규칙」 [별표 7] 소방공무원 체력시험 종목 및 평가점수(개정 2024. 8. 14.) · 합격 기준: 같은 규칙 제46조 및 2026년 소방공무원 채용시험 시행계획 공고.</p>
+  <p>이 계산기는 참고용입니다. 실제 채점·합격 판정은 시행기관의 공고와 현장 측정 결과를 따릅니다. 측정 방법·반입 물품·일정은 응시 지역 공고를 확인하세요.</p>
+  <p>최종 업데이트 2026-12-08 · 문의: 페이지 운영자</p>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* =========================================================
+     1. 배점 데이터 (단일 출처)
+     각 종목의 10개 값은 "그 점수가 시작되는 최소 기록"입니다.
+     예) 남자 악력 9점 = 58.1kg 이상 → mins[8] = 58.1
+     표는 이 값에서 자동 생성되므로 계산기와 배점표가 어긋나지 않습니다.
+     출처: 소방공무원 임용령 시행규칙 [별표 7] (개정 2024. 8. 14.)
+     ========================================================= */
+  /*TABLE_START*/
+  var TABLE = {
+    "male": {
+      "grip":     [45.3, 48.1, 50.1, 51.6, 52.9, 54.2, 55.5, 56.8, 58.1, 60.0],
+      "back":     [147, 154, 159, 166, 170, 174, 179, 186, 195, 206],
+      "sitreach": [16.1, 17.4, 18.4, 19.9, 20.7, 21.7, 22.5, 23.3, 24.3, 25.8],
+      "jump":     [223, 232, 237, 240, 243, 246, 250, 255, 258, 263],
+      "situp":    [43, 44, 45, 46, 47, 48, 49, 50, 51, 52],
+      "shuttle":  [57, 60, 62, 64, 68, 72, 75, 76, 77, 78]
+    },
+    "female": {
+      "grip":     [27.6, 29.0, 30.3, 31.2, 32.0, 33.0, 33.8, 34.7, 35.8, 37.0],
+      "back":     [85, 92, 96, 99, 102, 105, 108, 111, 115, 121],
+      "sitreach": [19.5, 20.7, 21.7, 22.7, 23.5, 24.9, 25.5, 26.2, 26.8, 28.0],
+      "jump":     [160, 165, 169, 173, 177, 181, 185, 189, 194, 199],
+      "situp":    [33, 34, 35, 36, 37, 38, 39, 40, 41, 42],
+      "shuttle":  [28, 29, 31, 32, 34, 37, 40, 41, 42, 43]
+    }
+  };
+  /*TABLE_END*/
+
+  var EVENTS = [
+    { key:'grip',     name:'악력',                 sub:'양손 2회씩 · 높은 기록', unit:'kg',   step:0.1, tstep:0.1, dg:1, max:100 },
+    { key:'back',     name:'배근력',               sub:'2회 중 좋은 기록',       unit:'kg',   step:0.1, tstep:1,   dg:1, max:300 },
+    { key:'sitreach', name:'앉아윗몸앞으로굽히기', sub:'3초 정지 지점 기록',     unit:'cm',   step:0.1, dg:1, max:60  },
+    { key:'jump',     name:'제자리멀리뛰기',       sub:'2회 중 높은 기록',       unit:'cm',   step:1,   dg:0, max:400 },
+    { key:'situp',    name:'윗몸일으키기',         sub:'1분간 횟수',             unit:'회/분', step:1,  dg:0, max:150 },
+    { key:'shuttle',  name:'왕복오래달리기',       sub:'20m 왕복 횟수',          unit:'회',   step:1,   dg:0, max:300 }
+  ];
+  var SHORT = { grip:'악력', back:'배근력', sitreach:'유연', jump:'멀리뛰기', situp:'윗몸', shuttle:'왕복' };
+  var PASS_SCORE = 30, MAX_SCORE = 60, CONV_MAX = 25;
+  var STORE_KEY = 'ffc:v1';
+
+  var state = { gender:'male', values:{ grip:null, back:null, sitreach:null, jump:null, situp:null, shuttle:null } };
+
+  /* =========================================================
+     2. 채점 로직
+     ========================================================= */
+  function scoreFor(gender, key, value){
+    if (value === null || value === undefined) return 0;
+    var v = Number(value);
+    if (!isFinite(v)) return 0;
+    var mins = TABLE[gender][key];
+    for (var i = mins.length - 1; i >= 0; i--){
+      if (v >= mins[i]) return i + 1;
+    }
+    return 0;
+  }
+  function fmt(v, dg){
+    if (v === null || v === undefined || !isFinite(v)) return '';
+    return dg ? Number(v).toFixed(dg) : String(Math.round(Number(v)));
+  }
+  function nextStep(gender, ev, value){
+    // 다음 점수 구간 안내: {points, min, diff}
+    var mins = TABLE[gender][ev.key];
+    if (value === null) return { points:1, min:mins[0], diff:null };
+    var cur = scoreFor(gender, ev.key, value);
+    if (cur >= 10) return null;
+    var min = mins[cur]; // cur+1 점의 최소 기록
+    return { points: cur + 1, min: min, diff: Number((min - value).toFixed(2)) };
+  }
+  function computeAll(){
+    var out = { total:0, conv:0, scores:{}, entered:0, pass:false };
+    for (var i = 0; i < EVENTS.length; i++){
+      var ev = EVENTS[i];
+      var raw = state.values[ev.key];
+      var s = scoreFor(state.gender, ev.key, raw);
+      out.scores[ev.key] = s;
+      out.total += s;
+      if (raw !== null && raw !== undefined && raw !== '') out.entered++;
+    }
+    out.conv = Math.round((out.total / MAX_SCORE * CONV_MAX) * 100) / 100;
+    out.pass = out.total >= PASS_SCORE;
+    return out;
+  }
+
+  /* =========================================================
+     3. 화면 구성
+     ========================================================= */
+  var cardsEl = document.getElementById('cards');
+  var barsEl  = document.getElementById('dashBars');
+  var totalEl = document.getElementById('totalScore');
+  var convEl  = document.getElementById('convScore');
+  var badgeEl = document.getElementById('passBadge');
+  var gapEl   = document.getElementById('gapNote');
+  var tickEl  = document.getElementById('genderTick');
+  var refs = {};
+
+  function buildCards(){
+    var html = '';
+    for (var i = 0; i < EVENTS.length; i++){
+      var ev = EVENTS[i];
+      html += ''
+        + '<article class="card is-empty" id="card-' + ev.key + '">'
+        +   '<div class="card-top">'
+        +     '<div class="card-name">' + ev.name + '<small>' + ev.sub + '</small></div>'
+        +     '<span class="score-badge" id="badge-' + ev.key + '">0점</span>'
+        +   '</div>'
+        +   '<div class="field">'
+        +     '<button type="button" class="step" data-step="' + ev.key + '" data-dir="-1" aria-label="' + ev.name + ' 줄이기">−</button>'
+        +     '<div class="input-wrap">'
+        +       '<input id="in-' + ev.key + '" type="number" inputmode="decimal" step="' + ev.step + '" min="0" max="' + ev.max + '"'
+        +              ' placeholder="기록" aria-label="' + ev.name + ' 기록 (' + ev.unit + ')">'
+        +       '<span class="unit">' + ev.unit + '</span>'
+        +     '</div>'
+        +     '<button type="button" class="step" data-step="' + ev.key + '" data-dir="1" aria-label="' + ev.name + ' 늘리기">+</button>'
+        +   '</div>'
+        +   '<p class="next" id="next-' + ev.key + '"></p>'
+        + '</article>';
+    }
+    cardsEl.innerHTML = html;
+
+    var bars = '';
+    for (var j = 0; j < EVENTS.length; j++){
+      var k = EVENTS[j].key;
+      bars += '<div class="bar" id="bar-' + k + '" role="img">'
+            +   '<div class="track"><i id="fill-' + k + '"></i></div>'
+            +   '<span class="bl">' + SHORT[k] + '</span>'
+            + '</div>';
+    }
+    barsEl.innerHTML = bars;
+
+    for (var m = 0; m < EVENTS.length; m++){
+      var ev2 = EVENTS[m];
+      refs[ev2.key] = {
+        card: document.getElementById('card-' + ev2.key),
+        badge: document.getElementById('badge-' + ev2.key),
+        input: document.getElementById('in-' + ev2.key),
+        next: document.getElementById('next-' + ev2.key),
+        fill: document.getElementById('fill-' + ev2.key),
+        bar: document.getElementById('bar-' + ev2.key)
+      };
+      (function(ev3){
+        refs[ev3.key].input.addEventListener('input', function(){
+          var v = this.value.trim();
+          setValue(ev3.key, v === '' ? null : Number(v), 'input');
+        });
+        refs[ev3.key].input.addEventListener('blur', function(){
+          // 입력 후 표시값을 측정 단위에 맞게 정리 (예: 58.12 → 58.1)
+          if (state.values[ev3.key] === null) return;
+          var rounded = Number(Number(state.values[ev3.key]).toFixed(ev3.dg));
+          if (rounded !== state.values[ev3.key]) setValue(ev3.key, rounded, 'step');
+          else this.value = fmt(state.values[ev3.key], ev3.dg);
+        });
+      })(ev2);
+    }
+    cardsEl.addEventListener('click', function(e){
+      var btn = e.target.closest('.step');
+      if (!btn) return;
+      var key = btn.getAttribute('data-step');
+      var dir = Number(btn.getAttribute('data-dir'));
+      var ev = EVENTS.filter(function(x){ return x.key === key; })[0];
+      var cur = state.values[key];
+      var base = (cur === null) ? 0 : cur;
+      var v = base + dir * ev.step;
+      v = Math.min(ev.max, Math.max(0, Number(v.toFixed(2))));
+      setValue(key, v, 'step');
+    });
+  }
+
+  /* =========================================================
+     4. 렌더링
+     ========================================================= */
+  function render(){
+    var r = computeAll();
+
+    totalEl.textContent = r.total;
+    convEl.textContent = r.conv.toFixed(2);
+
+    badgeEl.classList.remove('ok','no');
+    if (r.entered === 0){
+      badgeEl.textContent = '계산 전';
+      gapEl.textContent = '6종목을 입력해 주세요';
+    } else if (r.pass){
+      badgeEl.textContent = '합격';
+      badgeEl.classList.add('ok');
+      gapEl.textContent = (r.total === PASS_SCORE) ? '합격선 30점' : '합격선 +' + (r.total - PASS_SCORE) + '점';
+    } else {
+      badgeEl.textContent = '불합격';
+      badgeEl.classList.add('no');
+      gapEl.textContent = '합격까지 ' + (PASS_SCORE - r.total) + '점';
+    }
+
+    for (var i = 0; i < EVENTS.length; i++){
+      var ev = EVENTS[i], ref = refs[ev.key];
+      var s = r.scores[ev.key];
+      var empty = (state.values[ev.key] === null);
+
+      ref.card.classList.toggle('is-empty', empty);
+      ref.badge.textContent = s + '점';
+      ref.badge.classList.toggle('mid', s > 0 && s <= 6 && !empty);
+      ref.badge.classList.toggle('high', s >= 7 && !empty);
+
+      ref.fill.style.height = (s * 10) + '%';
+      ref.bar.classList.toggle('full', s >= 10);
+      ref.bar.setAttribute('aria-label', ev.name + ' ' + s + '점 / 10점');
+
+      // 다음 점수 안내
+      var ns = nextStep(state.gender, ev, state.values[ev.key]);
+      if (empty){
+        ref.next.innerHTML = '<span><span class="hl">' + fmt(TABLE[state.gender][ev.key][0], ev.dg) + ev.unit + '</span> 이상이면 1점부터 시작</span>';
+      } else if (!ns){
+        ref.next.innerHTML = '<span class="done">만점입니다 (10점)</span>';
+      } else if (ns.diff === 0){
+        ref.next.innerHTML = '<span><span class="hl">' + fmt(ns.min, ev.dg) + ev.unit + '</span> 이상이면 ' + ns.points + '점</span>';
+      } else {
+        ref.next.innerHTML = '<span><span class="hl">' + fmt(ns.min, ev.dg) + ev.unit + '</span> 이상이면 ' + ns.points + '점 '
+          + '<span style="color:#98a1af">(현재 ' + s + '점' + (ns.diff > 0 ? ' · +' + fmt(ns.diff, ev.dg) + ev.unit : '') + ')</span></span>';
+      }
+    }
+
+    tickEl.textContent = (state.gender === 'male' ? '남자' : '여자') + ' 기준';
+    var segBtns = document.querySelectorAll('.seg button');
+    for (var b = 0; b < segBtns.length; b++){
+      segBtns[b].setAttribute('aria-pressed', String(segBtns[b].getAttribute('data-gender') === state.gender));
+    }
+  }
+
+  function setValue(key, value, source){
+    if (value === null || value === undefined || value === '' || !isFinite(Number(value)) || value < 0){
+      state.values[key] = null;
+    } else {
+      state.values[key] = Number(value);
+    }
+    if (source !== 'input' && refs[key]){
+      refs[key].input.value = (state.values[key] === null) ? '' : fmt(state.values[key], EVENTS.filter(function(x){return x.key===key;})[0].dg);
+    }
+    render();
+    save();
+  }
+
+  function applyPreset(name){
+    if (name === 'reset'){
+      for (var i = 0; i < EVENTS.length; i++){
+        state.values[EVENTS[i].key] = null;
+        refs[EVENTS[i].key].input.value = '';
+      }
+      render(); save();
+      return;
+    }
+    var plan = { pass:[5,5,5,5,5,5], high:[10,10,10,8,6,6], max:[10,10,10,10,10,10] }[name];
+    if (!plan) return;
+    for (var j = 0; j < EVENTS.length; j++){
+      var ev = EVENTS[j];
+      var v = TABLE[state.gender][ev.key][plan[j] - 1];
+      state.values[ev.key] = v;
+      refs[ev.key].input.value = fmt(v, ev.dg);
+    }
+    render(); save();
+  }
+
+  /* =========================================================
+     5. 저장 / 불러오기
+     ========================================================= */
+  function save(){
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch(e){}
+  }
+  function load(){
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      if (!raw) return;
+      var d = JSON.parse(raw);
+      if (d && (d.gender === 'male' || d.gender === 'female')) state.gender = d.gender;
+      if (d && d.values){
+        for (var i = 0; i < EVENTS.length; i++){
+          var k = EVENTS[i].key;
+          var v = d.values[k];
+          state.values[k] = (typeof v === 'number' && isFinite(v) && v >= 0) ? v : null;
+        }
+      }
+    } catch(e){}
+  }
+
+  /* =========================================================
+     6. 이벤트 연결
+     ========================================================= */
+  buildCards();
+  load();
+  for (var i = 0; i < EVENTS.length; i++){
+    var ev = EVENTS[i];
+    refs[ev.key].input.value = (state.values[ev.key] === null) ? '' : fmt(state.values[ev.key], ev.dg);
+  }
+  render();
+
+  document.querySelector('.seg').addEventListener('click', function(e){
+    var btn = e.target.closest('button[data-gender]');
+    if (!btn) return;
+    state.gender = btn.getAttribute('data-gender');
+    render(); save();
+  });
+
+  document.querySelector('.toolbar').addEventListener('click', function(e){
+    var btn = e.target.closest('button[data-preset]');
+    if (!btn) return;
+    applyPreset(btn.getAttribute('data-preset'));
+  });
+
+  /* 테스트/디버그용 훅 (화면에는 영향 없음) */
+  window.__FFC = {
+    TABLE: TABLE, EVENTS: EVENTS, state: state,
+    scoreFor: scoreFor, computeAll: computeAll, nextStep: nextStep,
+    setValue: setValue, applyPreset: applyPreset, render: render,
+    constants: { PASS_SCORE: PASS_SCORE, MAX_SCORE: MAX_SCORE, CONV_MAX: CONV_MAX }
+  };
+})();
+</script>
+</body>
+</html>
